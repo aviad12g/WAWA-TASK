@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAWA Bio-Climatic Planner - מסמך מוצר</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-900: #14532d;
+            --green-700: #15803d;
+            --green-600: #16a34a;
+            --green-500: #22c55e;
+            --green-400: #4ade80;
+            --green-100: #dcfce7;
+            --green-50: #f0fdf4;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Heebo', 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: var(--slate-800);
+            background: white;
+        }
+
+        .page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Cover Page */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--green-50) 0%, white 50%, var(--slate-50) 100%);
+            padding: 60px 40px;
+            text-align: center;
+            page-break-after: always;
+        }
+
+        .cover-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--green-500), var(--green-700));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(34, 197, 94, 0.3);
+        }
+
+        .cover-logo svg {
+            width: 50px;
+            height: 50px;
+            fill: white;
+        }
+
+        .cover h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: var(--green-700);
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        .cover-meta {
+            display: flex;
+            gap: 30px;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .cover-meta-item {
+            text-align: center;
+        }
+
+        .cover-meta-label {
+            font-size: 11px;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cover-meta-value {
+            font-size: 14px;
+            color: var(--slate-700);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Content Pages */
+        .content {
+            padding: 50px 0;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+
+        .section-number {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--green-500), var(--green-600));
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 36px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 20px;
+        }
+
+        .section-intro {
+            font-size: 16px;
+            color: var(--slate-600);
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        p {
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: var(--slate-700);
+            text-align: justify;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, var(--green-50), white);
+            border: 1px solid var(--green-200);
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin: 25px 0;
+        }
+
+        .highlight-card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--green-700);
+            margin-bottom: 10px;
+        }
+
+        .highlight-card p {
+            color: var(--green-900);
+            margin-bottom: 0;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 30px 0;
+        }
+
+        .stat-card {
+            background: var(--slate-50);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--slate-200);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--green-600), var(--green-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--slate-600);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Audience Cards */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .audience-card {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+        }
+
+        .audience-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--green-100);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .audience-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--green-600);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .audience-content h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 6px;
+        }
+
+        .audience-content p {
+            font-size: 14px;
+            color: var(--slate-600);
+            margin-bottom: 0;
+        }
+
+        /* Feature List */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: var(--slate-50);
+            border-radius: 10px;
+        }
+
+        .feature-check {
+            width: 22px;
+            height: 22px;
+            background: var(--green-500);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .feature-check svg {
+            width: 14px;
+            height: 14px;
+            stroke: white;
+            fill: none;
+            stroke-width: 3;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            color: var(--slate-700);
+            font-weight: 500;
+        }
+
+        /* Problem/Solution */
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .problem-card, .solution-card {
+            padding: 24px;
+            border-radius: 12px;
+        }
+
+        .problem-card {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        .solution-card {
+            background: var(--green-50);
+            border: 1px solid #bbf7d0;
+        }
+
+        .card-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .problem-card .card-label {
+            color: #dc2626;
+        }
+
+        .solution-card .card-label {
+            color: var(--green-700);
+        }
+
+        .card-content {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .problem-card .card-content {
+            color: #7f1d1d;
+        }
+
+        .solution-card .card-content {
+            color: var(--green-900);
+        }
+
+        /* Tech Table */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+        }
+
+        .tech-table th {
+            background: var(--slate-800);
+            color: white;
+            padding: 14px 20px;
+            text-align: right;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .tech-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 14px;
+        }
+
+        .tech-table tr:nth-child(even) {
+            background: var(--slate-50);
+        }
+
+        .tech-table td:first-child {
+            font-weight: 600;
+            color: var(--slate-800);
+        }
+
+        /* Business Model */
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 25px 0;
+        }
+
+        .business-card {
+            padding: 20px;
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .business-card-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--green-100), var(--green-50));
+            border-radius: 12px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .business-card-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--green-600);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .business-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--slate-800);
+            margin-bottom: 6px;
+        }
+
+        .business-card p {
+            font-size: 12px;
+            color: var(--slate-600);
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 2px solid var(--slate-200);
+            text-align: center;
+        }
+
+        .footer-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--green-500), var(--green-600));
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--slate-500);
+        }
+
+        /* Print Styles */
+        @media print {
+            .cover {
+                min-height: auto;
+                padding: 100px 40px;
+            }
+            .page {
+                padding: 0 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div class="cover">
+        <div class="cover-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+        </div>
+        <h1>WAWA Bio-Climatic Planner</h1>
+        <div class="cover-subtitle">כלי AI לאוטומציה של תכנון בניה ירוקה</div>
+        
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">סוג מסמך</div>
+                <div class="cover-meta-value">מסמך מוצר</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">גרסה</div>
+                <div class="cover-meta-value">2.0</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">תאריך</div>
+                <div class="cover-meta-value">ינואר 2026</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">סטטוס</div>
+                <div class="cover-meta-value">אבטיפוס עובד</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="page">
+        <div class="content">
+            
+            <!-- Section 1: Overview -->
+            <div class="section">
+                <div class="section-number">1</div>
+                <div class="section-title">סקירה כללית</div>
+                <div class="section-intro">
+                    מהו WAWA Bio-Climatic Planner ומה הוא עושה
+                </div>
+                
+                <p>
+                    WAWA Bio-Climatic Planner הוא כלי תוכנה מבוסס בינה מלאכותית שמאפשר לאדריכלים ויועצי בניה ירוקה לבצע ניתוח אקלימי מקיף של אתר בנייה תוך שניות. המערכת מתחברת לממשקים חיצוניים, שולפת נתוני אקלים היסטוריים, מריצה ניתוח AI, ומייצרת דוח מקצועי הכולל המלצות תכנון ספציפיות, חישובי הצללה, ותחזית ציון הסמכה.
+                </p>
+                
+                <p>
+                    הכלי נבנה כדי לענות על צורך אמיתי בשוק: תהליך הניתוח הביו-אקלימי המסורתי דורש שעות רבות של עבודה ידנית, גישה לתוכנות סימולציה יקרות, ומומחיות ספציפית. המערכת שלנו מנגישה את הידע הזה לכל אדריכל, ומאפשרת קבלת החלטות מבוססות נתונים כבר בשלבי התכנון המוקדמים.
+                </p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">60</div>
+                        <div class="stat-label">שניות לניתוח מלא</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">7</div>
+                        <div class="stat-label">אסטרטגיות תכנון</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">חודשי נתוני אקלים</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">ממשקים חיצוניים</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Target Audience -->
+            <div class="section">
+                <div class="section-number">2</div>
+                <div class="section-title">קהל היעד</div>
+                <div class="section-intro">
+                    למי המוצר מיועד ואיך הוא משרת כל קהל
+                </div>
+
+                <div class="audience-grid">
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <svg viewBox="0 0 24 24"><path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+                        </div>
+                        <div class="audience-content">
+                            <h4>אדריכלים ומשרדי אדריכלות</h4>
+                            <p>
+                                מתכננים שעובדים על פרויקטים חדשים ורוצים לקבל תובנות אקלימיות כבר בשלב הסכמתי. במקום להמתין לדוחות מיועצים חיצוניים, הם מקבלים ניתוח מיידי שמאפשר לבחון אופציות כיוון בניין, גודל פתחים, וסוגי הצללה עוד לפני שהתכנון מתקדם.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 3v18M5.5 8.5l13 7M5.5 15.5l13-7"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div class="audience-content">
+                            <h4>יועצי בניה ירוקה</h4>
+                            <p>
+                                מומחים שמלווים פרויקטים לקראת הסמכות LEED, WELL או תקן ישראלי 5281. הכלי מאפשר להם לבצע ניתוחים ראשוניים במהירות, לזהות את האסטרטגיות בעלות ההשפעה הגבוהה ביותר, ולתת ללקוחות הצעות מחיר מבוססות נתונים כבר בפגישה הראשונה.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div class="audience-content">
+                            <h4>יזמי נדלן ומפתחים</h4>
+                            <p>
+                                גורמים שרוצים להבין את הפוטנציאל הירוק של אתר עוד לפני רכישה או תחילת תכנון. הכלי מספק הערכה ראשונית של עלויות נוספות לבנייה ירוקה, חיסכון צפוי באנרגיה, ותקופת החזר השקעה, מה שמאפשר קבלת החלטות עסקיות מושכלות.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Problem & Solution -->
+            <div class="section">
+                <div class="section-number">3</div>
+                <div class="section-title">הבעיה והפתרון</div>
+                <div class="section-intro">
+                    מה לא עובד היום ואיך אנחנו פותרים את זה
+                </div>
+
+                <div class="problem-solution">
+                    <div class="problem-card">
+                        <div class="card-label">הבעיה</div>
+                        <div class="card-content">
+                            תהליך הניתוח הביו-אקלימי המסורתי דורש:
+                            <br><br>
+                            איסוף נתונים ממקורות שונים
+                            <br>
+                            חישובים ידניים של מסלול שמש
+                            <br>
+                            ניתוח דפוסי רוח ולחות
+                            <br>
+                            הכנת המלצות תכנון
+                            <br><br>
+                            התהליך אורך שבועות ועולה אלפי שקלים, מה שגורם לרוב הפרויקטים לדלג על שלב זה או לבצע אותו באופן שטחי.
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <div class="card-label">הפתרון</div>
+                        <div class="card-content">
+                            המערכת שלנו מבצעת את כל התהליך באופן אוטומטי:
+                            <br><br>
+                            הזנת כתובת בלבד
+                            <br>
+                            שליפת נתונים אוטומטית
+                            <br>
+                            ניתוח AI מתקדם
+                            <br>
+                            דוח מקצועי מיידי
+                            <br><br>
+                            התוצאה: ניתוח מקיף תוך פחות מדקה, כולל המלצות ספציפיות, חישובי הצללה, ותחזית ציון LEED.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Features -->
+            <div class="section">
+                <div class="section-number">4</div>
+                <div class="section-title">יכולות המערכת</div>
+                <div class="section-intro">
+                    מה המערכת יודעת לעשות
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">ניתוח אקלימי על בסיס 12 חודשי נתונים היסטוריים</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">מפת מסלול שמש לארבע עונות עם זוויות מדויקות</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">שושנת רוחות אינטראקטיבית לתכנון אוורור</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">חיזוי ציון LEED עם פירוט קטגוריות</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">מאגר חומרים עם נתוני פחמן גלום</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">עוזר AI לשאלות חופשיות על הפרויקט</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">ייצוא דוח PDF מקצועי</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check">
+                            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="feature-text">חיבור ישיר ל-Monday.com ליצירת משימות</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Technology -->
+            <div class="section">
+                <div class="section-number">5</div>
+                <div class="section-title">טכנולוגיה</div>
+                <div class="section-intro">
+                    הכלים והממשקים שמרכיבים את המערכת
+                </div>
+
+                <table class="tech-table">
+                    <tr>
+                        <th>רכיב</th>
+                        <th>טכנולוגיה</th>
+                        <th>תפקיד</th>
+                    </tr>
+                    <tr>
+                        <td>שרת</td>
+                        <td>Python + FastAPI</td>
+                        <td>עיבוד נתונים, חישובים, תקשורת עם ממשקים</td>
+                    </tr>
+                    <tr>
+                        <td>ממשק משתמש</td>
+                        <td>React + Tailwind CSS</td>
+                        <td>חוויית משתמש, ויזואליזציות, טפסים</td>
+                    </tr>
+                    <tr>
+                        <td>מודל AI</td>
+                        <td>OpenAI GPT-4o</td>
+                        <td>ניתוח אקלימי, יצירת המלצות, עוזר צ'אט</td>
+                    </tr>
+                    <tr>
+                        <td>גאוקודינג</td>
+                        <td>OpenStreetMap Nominatim</td>
+                        <td>המרת כתובות לקואורדינטות</td>
+                    </tr>
+                    <tr>
+                        <td>נתוני מזג אוויר</td>
+                        <td>Open-Meteo API</td>
+                        <td>נתונים היסטוריים של טמפרטורה, רוח, קרינה</td>
+                    </tr>
+                    <tr>
+                        <td>ניהול פרויקטים</td>
+                        <td>Monday.com GraphQL API</td>
+                        <td>יצירת משימות ומעקב התקדמות</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section 6: Business Model -->
+            <div class="section">
+                <div class="section-number">6</div>
+                <div class="section-title">מודל עסקי</div>
+                <div class="section-intro">
+                    איך אפשר למכור את המוצר הזה
+                </div>
+
+                <div class="business-grid">
+                    <div class="business-card">
+                        <div class="business-card-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <h4>מנוי חודשי</h4>
+                        <p>תמחור לפי מספר ניתוחים או משתמשים למשרדי אדריכלות</p>
+                    </div>
+                    <div class="business-card">
+                        <div class="business-card-icon">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        </div>
+                        <h4>White Label</h4>
+                        <p>הטמעה תחת מותג של יועצי בניה ירוקה קיימים</p>
+                    </div>
+                    <div class="business-card">
+                        <div class="business-card-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                        </div>
+                        <h4>API לשילוב</h4>
+                        <p>ממשק לשילוב בתוכנות תכנון קיימות כמו Revit</p>
+                    </div>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="highlight-card-title">הערך העסקי</div>
+                    <p>
+                        המוצר חוסך שעות עבודה בכל פרויקט, מאפשר לתת הצעות מחיר מבוססות נתונים ללקוחות עוד לפני התחלת עבודה מעמיקה, ומפחית טעויות אנוש בשלבי התכנון המוקדמים. עבור משרד אדריכלות ממוצע, החיסכון יכול להגיע לאלפי שקלים בחודש.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                    </svg>
+                </div>
+                <div class="footer-text">
+                    WAWA Bio-Climatic Planner | מסמך מוצר | ינואר 2026
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAWA Bio-Climatic Planner - תרשים ארכיטקטורה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-900: #14532d;
+            --green-700: #15803d;
+            --green-600: #16a34a;
+            --green-500: #22c55e;
+            --green-400: #4ade80;
+            --green-100: #dcfce7;
+            --green-50: #f0fdf4;
+            --blue-600: #2563eb;
+            --blue-100: #dbeafe;
+            --blue-50: #eff6ff;
+            --amber-600: #d97706;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+            --purple-600: #9333ea;
+            --purple-100: #f3e8ff;
+            --purple-50: #faf5ff;
+            --red-600: #dc2626;
+            --red-100: #fee2e2;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Heebo', 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: var(--slate-800);
+            background: white;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Cover */
+        .cover {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--slate-50) 0%, white 50%, var(--blue-50) 100%);
+            padding: 60px 40px;
+            text-align: center;
+            page-break-after: always;
+        }
+
+        .cover-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--slate-800), var(--slate-700));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(30, 41, 59, 0.3);
+        }
+
+        .cover-logo svg {
+            width: 50px;
+            height: 50px;
+            stroke: white;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .cover h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 10px;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: var(--slate-600);
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        .cover-meta {
+            display: flex;
+            gap: 30px;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid var(--slate-200);
+        }
+
+        .cover-meta-item {
+            text-align: center;
+        }
+
+        .cover-meta-label {
+            font-size: 11px;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cover-meta-value {
+            font-size: 14px;
+            color: var(--slate-700);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Content */
+        .content {
+            padding: 50px 0;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+
+        .section-number {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background: var(--slate-800);
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+            line-height: 36px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 20px;
+        }
+
+        .section-intro {
+            font-size: 16px;
+            color: var(--slate-600);
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        p {
+            margin-bottom: 16px;
+            font-size: 15px;
+            color: var(--slate-700);
+            text-align: justify;
+        }
+
+        /* Architecture Diagram */
+        .arch-diagram {
+            background: linear-gradient(180deg, var(--slate-50), white);
+            border: 2px solid var(--slate-200);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        .arch-layer {
+            margin-bottom: 30px;
+        }
+
+        .arch-layer:last-child {
+            margin-bottom: 0;
+        }
+
+        .layer-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--slate-500);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .layer-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .arch-box {
+            padding: 18px 24px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 140px;
+            border: 2px solid;
+        }
+
+        .arch-box-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .arch-box-subtitle {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .box-external {
+            background: linear-gradient(135deg, var(--blue-50), white);
+            border-color: var(--blue-100);
+            color: var(--blue-600);
+        }
+
+        .box-backend {
+            background: linear-gradient(135deg, var(--amber-50), white);
+            border-color: var(--amber-100);
+            color: var(--amber-600);
+        }
+
+        .box-ai {
+            background: linear-gradient(135deg, var(--green-50), white);
+            border-color: var(--green-100);
+            color: var(--green-700);
+        }
+
+        .box-frontend {
+            background: linear-gradient(135deg, var(--purple-50), white);
+            border-color: var(--purple-100);
+            color: var(--purple-600);
+        }
+
+        .box-output {
+            background: linear-gradient(135deg, var(--red-100), white);
+            border-color: #fecaca;
+            color: var(--red-600);
+        }
+
+        .arch-arrows {
+            text-align: center;
+            padding: 15px 0;
+            color: var(--slate-400);
+            font-size: 24px;
+        }
+
+        /* Flow Table */
+        .flow-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+        }
+
+        .flow-table th {
+            background: var(--slate-800);
+            color: white;
+            padding: 14px 16px;
+            text-align: right;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .flow-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        .flow-table tr:nth-child(even) {
+            background: var(--slate-50);
+        }
+
+        .step-badge {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--green-500), var(--green-600));
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 28px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Tech Cards */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .tech-card {
+            padding: 24px;
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+        }
+
+        .tech-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .tech-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-card-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+
+        .tech-card-icon.blue { background: var(--blue-100); }
+        .tech-card-icon.blue svg { stroke: var(--blue-600); fill: none; }
+        
+        .tech-card-icon.green { background: var(--green-100); }
+        .tech-card-icon.green svg { stroke: var(--green-600); fill: none; }
+        
+        .tech-card-icon.amber { background: var(--amber-100); }
+        .tech-card-icon.amber svg { stroke: var(--amber-600); fill: none; }
+        
+        .tech-card-icon.purple { background: var(--purple-100); }
+        .tech-card-icon.purple svg { stroke: var(--purple-600); fill: none; }
+
+        .tech-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--slate-900);
+        }
+
+        .tech-card-content {
+            font-size: 14px;
+            color: var(--slate-600);
+            line-height: 1.6;
+        }
+
+        /* API Table */
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+        }
+
+        .api-table th {
+            background: var(--slate-800);
+            color: white;
+            padding: 12px 16px;
+            text-align: right;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .api-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--slate-100);
+            font-size: 13px;
+        }
+
+        .api-table tr:nth-child(even) {
+            background: var(--slate-50);
+        }
+
+        .api-endpoint {
+            font-family: 'Courier New', monospace;
+            background: var(--slate-100);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--slate-800);
+        }
+
+        .api-method {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .method-get { background: var(--green-100); color: var(--green-700); }
+        .method-post { background: var(--blue-100); color: var(--blue-600); }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, var(--green-50), white);
+            border: 1px solid var(--green-200);
+            border-radius: 14px;
+            padding: 24px;
+            margin: 25px 0;
+        }
+
+        .highlight-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--green-700);
+            margin-bottom: 10px;
+        }
+
+        .highlight-box p {
+            color: var(--green-900);
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 2px solid var(--slate-200);
+            text-align: center;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: var(--slate-500);
+        }
+
+        @media print {
+            .cover {
+                min-height: auto;
+                padding: 80px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cover -->
+    <div class="cover">
+        <div class="cover-logo">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <line x1="10" y1="6.5" x2="14" y2="6.5"/>
+                <line x1="6.5" y1="10" x2="6.5" y2="14"/>
+                <line x1="17.5" y1="10" x2="17.5" y2="14"/>
+                <line x1="10" y1="17.5" x2="14" y2="17.5"/>
+            </svg>
+        </div>
+        <h1>תרשים ארכיטקטורה</h1>
+        <div class="cover-subtitle">WAWA Bio-Climatic Planner</div>
+        
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">סוג מסמך</div>
+                <div class="cover-meta-value">תיעוד טכני</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">גרסה</div>
+                <div class="cover-meta-value">2.0</div>
+            </div>
+            <div class="cover-meta-item">
+                <div class="cover-meta-label">תאריך</div>
+                <div class="cover-meta-value">ינואר 2026</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="page">
+        <div class="content">
+
+            <!-- Section 1: Overview -->
+            <div class="section">
+                <div class="section-number">1</div>
+                <div class="section-title">סקירת ארכיטקטורה</div>
+                <div class="section-intro">
+                    מבנה המערכת והקשרים בין הרכיבים השונים
+                </div>
+
+                <p>
+                    המערכת בנויה בארכיטקטורת Client-Server קלאסית, עם הפרדה ברורה בין ממשק המשתמש (Frontend) לבין לוגיקת העיבוד (Backend). הגישה הזו מאפשרת גמישות בפיתוח, יכולת להחליף רכיבים בנפרד, והכנה לפריסה בענן בעתיד.
+                </p>
+
+                <p>
+                    השרת מתקשר עם ארבעה ממשקים חיצוניים: OpenStreetMap לגאוקודינג, Open-Meteo לנתוני אקלים, OpenAI לניתוח AI, ו-Monday.com לניהול פרויקטים. כל הקריאות לממשקים החיצוניים מבוצעות בצד השרת, מה שמאפשר שליטה על תעבורת הנתונים, שמירה על מפתחות API מוגנים, ויכולת להוסיף שכבות cache בעתיד.
+                </p>
+
+                <div class="arch-diagram">
+                    <div class="arch-layer">
+                        <div class="layer-label">ממשקים חיצוניים (APIs)</div>
+                        <div class="layer-boxes">
+                            <div class="arch-box box-external">
+                                <div class="arch-box-title">OpenStreetMap</div>
+                                <div class="arch-box-subtitle">Nominatim Geocoding</div>
+                            </div>
+                            <div class="arch-box box-external">
+                                <div class="arch-box-title">Open-Meteo</div>
+                                <div class="arch-box-subtitle">Historical Weather</div>
+                            </div>
+                            <div class="arch-box box-external">
+                                <div class="arch-box-title">OpenAI</div>
+                                <div class="arch-box-subtitle">GPT-4o API</div>
+                            </div>
+                            <div class="arch-box box-external">
+                                <div class="arch-box-title">Monday.com</div>
+                                <div class="arch-box-subtitle">GraphQL API</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arch-arrows">&#8595; &#8593;</div>
+
+                    <div class="arch-layer">
+                        <div class="layer-label">שרת אפליקציה (Backend)</div>
+                        <div class="layer-boxes">
+                            <div class="arch-box box-backend">
+                                <div class="arch-box-title">FastAPI Server</div>
+                                <div class="arch-box-subtitle">Python 3.9+</div>
+                            </div>
+                            <div class="arch-box box-ai">
+                                <div class="arch-box-title">מנוע חישובים</div>
+                                <div class="arch-box-subtitle">Solar, LEED, Climate</div>
+                            </div>
+                            <div class="arch-box box-ai">
+                                <div class="arch-box-title">מאגר נתונים</div>
+                                <div class="arch-box-subtitle">Materials, Credits</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arch-arrows">&#8595; &#8593;</div>
+
+                    <div class="arch-layer">
+                        <div class="layer-label">ממשק משתמש (Frontend)</div>
+                        <div class="layer-boxes">
+                            <div class="arch-box box-frontend">
+                                <div class="arch-box-title">React App</div>
+                                <div class="arch-box-subtitle">Vite + SPA</div>
+                            </div>
+                            <div class="arch-box box-frontend">
+                                <div class="arch-box-title">Recharts</div>
+                                <div class="arch-box-subtitle">Data Visualization</div>
+                            </div>
+                            <div class="arch-box box-frontend">
+                                <div class="arch-box-title">Tailwind CSS</div>
+                                <div class="arch-box-subtitle">Styling System</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arch-arrows">&#8595;</div>
+
+                    <div class="arch-layer">
+                        <div class="layer-label">תוצרים (Outputs)</div>
+                        <div class="layer-boxes">
+                            <div class="arch-box box-output">
+                                <div class="arch-box-title">דוח PDF</div>
+                                <div class="arch-box-subtitle">jsPDF Export</div>
+                            </div>
+                            <div class="arch-box box-output">
+                                <div class="arch-box-title">משימות Monday</div>
+                                <div class="arch-box-subtitle">Task Creation</div>
+                            </div>
+                            <div class="arch-box box-output">
+                                <div class="arch-box-title">ויזואליזציות</div>
+                                <div class="arch-box-subtitle">Canvas + Charts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Data Flow -->
+            <div class="section">
+                <div class="section-number">2</div>
+                <div class="section-title">זרימת נתונים</div>
+                <div class="section-intro">
+                    הסבר מפורט של כל שלב בתהליך הניתוח
+                </div>
+
+                <table class="flow-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">שלב</th>
+                            <th style="width: 120px;">פעולה</th>
+                            <th>מה קורה</th>
+                            <th style="width: 180px;">תוצאה</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="step-badge">1</span></td>
+                            <td><strong>קלט משתמש</strong></td>
+                            <td>המשתמש מזין שם פרויקט, כתובת, וסוג בניין. ניתן להוסיף פרמטרים מתקדמים כמו שטח בנייה, מספר קומות, ויעד הסמכה.</td>
+                            <td>טופס ממולא ומוכן לעיבוד</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">2</span></td>
+                            <td><strong>גאוקודינג</strong></td>
+                            <td>הכתובת נשלחת ל-OpenStreetMap Nominatim API שמחזיר קואורדינטות GPS מדויקות (latitude, longitude) ושם מלא של המיקום.</td>
+                            <td>קואורדינטות + שם מיקום</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">3</span></td>
+                            <td><strong>נתוני אקלים</strong></td>
+                            <td>הקואורדינטות נשלחות ל-Open-Meteo Archive API שמחזיר 12 חודשי נתונים היסטוריים: טמפרטורה ממוצעת, מהירות רוח, כיוון רוח, קרינת שמש, ולחות יחסית.</td>
+                            <td>מערך נתונים חודשי מלא</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">4</span></td>
+                            <td><strong>חישובי שמש</strong></td>
+                            <td>מנוע החישובים המקומי מחשב מסלולי שמש לארבע עונות השנה על בסיס הקואורדינטות. החישוב כולל זוויות אלטיטוד ואזימוט לכל שעה ביום.</td>
+                            <td>מפות מסלול שמש + זוויות הצללה</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">5</span></td>
+                            <td><strong>ניתוח AI</strong></td>
+                            <td>כל הנתונים נארזים ונשלחים ל-GPT-4o עם הנחיות מערכת מפורטות. המודל מנתח את האקלים ומייצר אסטרטגיות תכנון, המלצות חומרים, ומשימות פרויקט.</td>
+                            <td>JSON מובנה עם 7 אסטרטגיות</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">6</span></td>
+                            <td><strong>חישוב LEED</strong></td>
+                            <td>על בסיס האסטרטגיות שנוצרו, המערכת מחשבת ציון LEED צפוי לפי קטגוריות, מזהה קרדיטים קלים להשגה, ומציעה דרכים לשיפור הציון.</td>
+                            <td>ציון צפוי + המלצות לשיפור</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">7</span></td>
+                            <td><strong>הצגה</strong></td>
+                            <td>הממשק מציג את כל התוצאות בצורה ויזואלית: גרפים, טבלאות, שושנת רוחות, מפת שמש, וכרטיסי אסטרטגיות אינטראקטיביים.</td>
+                            <td>דשבורד מלא ומוכן לשימוש</td>
+                        </tr>
+                        <tr>
+                            <td><span class="step-badge">8</span></td>
+                            <td><strong>ייצוא</strong></td>
+                            <td>המשתמש יכול להוריד דוח PDF מקצועי או ליצור משימות ישירות ב-Monday.com דרך GraphQL API.</td>
+                            <td>PDF / משימות Monday</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Section 3: Technology Deep Dive -->
+            <div class="section">
+                <div class="section-number">3</div>
+                <div class="section-title">פירוט טכנולוגי</div>
+                <div class="section-intro">
+                    הסבר מעמיק על כל רכיב במערכת
+                </div>
+
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon amber">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                            </div>
+                            <div class="tech-card-title">שרת Backend</div>
+                        </div>
+                        <div class="tech-card-content">
+                            Python 3.9 עם FastAPI לביצועים גבוהים. תמיכה מלאה ב-async/await לקריאות API מקבילות. Pydantic לוולידציה אוטומטית של נתונים. Uvicorn כשרת ASGI עם hot reload לפיתוח.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon green">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                            </div>
+                            <div class="tech-card-title">מודל AI</div>
+                        </div>
+                        <div class="tech-card-content">
+                            OpenAI GPT-4o עם הנחיות מערכת מפורטות בת 500 מילים. פורמט JSON מובנה לפלט עקבי. טמפרטורה 0.7 לאיזון בין יצירתיות לעקביות. Timeout של 2 דקות לניתוחים מורכבים.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon purple">
+                                <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            </div>
+                            <div class="tech-card-title">ממשק משתמש</div>
+                        </div>
+                        <div class="tech-card-content">
+                            React 18 עם Vite לבנייה מהירה. ניהול state עם useState ו-useEffect. Tailwind CSS לעיצוב utility-first. Recharts לגרפים, Lucide לאייקונים. LocalStorage לשמירת היסטוריה.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon blue">
+                                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            </div>
+                            <div class="tech-card-title">תשתית ופריסה</div>
+                        </div>
+                        <div class="tech-card-content">
+                            פיתוח מקומי עם הפרדה בין Frontend ל-Backend. מוכן להעלאה ל-AWS (EC2/Lambda), GCP (Cloud Run), או Vercel. מאגר נתונים בזיכרון, ניתן לחבר PostgreSQL לפרודקשן.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: API Endpoints -->
+            <div class="section">
+                <div class="section-number">4</div>
+                <div class="section-title">נקודות קצה (API Endpoints)</div>
+                <div class="section-intro">
+                    רשימת כל הממשקים שהשרת חושף
+                </div>
+
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th style="width: 70px;">Method</th>
+                            <th>תיאור</th>
+                            <th>קלט עיקרי</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="api-endpoint">/geocode</span></td>
+                            <td><span class="api-method method-get">GET</span></td>
+                            <td>המרת כתובת לקואורדינטות GPS</td>
+                            <td>location (string)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/weather</span></td>
+                            <td><span class="api-method method-get">GET</span></td>
+                            <td>שליפת נתוני אקלים היסטוריים</td>
+                            <td>lat, lon (float)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/analyze</span></td>
+                            <td><span class="api-method method-post">POST</span></td>
+                            <td>ניתוח AI מקיף עם אסטרטגיות תכנון</td>
+                            <td>project_name, weather_data, building_params</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/design-assistant</span></td>
+                            <td><span class="api-method method-post">POST</span></td>
+                            <td>עוזר AI לשאלות חופשיות</td>
+                            <td>query, context</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/certification-predict</span></td>
+                            <td><span class="api-method method-post">POST</span></td>
+                            <td>חיזוי ציון LEED על בסיס אסטרטגיות</td>
+                            <td>design_strategies, target_certification</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/materials</span></td>
+                            <td><span class="api-method method-get">GET</span></td>
+                            <td>גישה למאגר חומרי בניה</td>
+                            <td>category (optional)</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/solar-analysis</span></td>
+                            <td><span class="api-method method-post">POST</span></td>
+                            <td>חישוב מסלולי שמש והמלצות הצללה</td>
+                            <td>latitude, longitude, building_params</td>
+                        </tr>
+                        <tr>
+                            <td><span class="api-endpoint">/create-tasks</span></td>
+                            <td><span class="api-method method-post">POST</span></td>
+                            <td>יצירת משימות ב-Monday.com</td>
+                            <td>tasks[], project_name</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Section 5: Key Decisions -->
+            <div class="section">
+                <div class="section-number">5</div>
+                <div class="section-title">החלטות ארכיטקטוניות</div>
+                <div class="section-intro">
+                    למה בחרנו בכל טכנולוגיה
+                </div>
+
+                <p>
+                    <strong>Python + FastAPI לשרת:</strong> הבחירה ב-Python נבעה מהאינטגרציה המצוינת עם ספריות AI ועיבוד נתונים. FastAPI נבחר בגלל הביצועים הגבוהים (מבוסס Starlette ו-Pydantic), התיעוד האוטומטי עם Swagger, והתמיכה המובנית ב-async שמאפשרת לבצע קריאות API מקבילות ביעילות.
+                </p>
+
+                <p>
+                    <strong>React + Vite לממשק:</strong> React נבחר בגלל האקוסיסטם העשיר והתמיכה הנרחבת בספריות ויזואליזציה. Vite מספק חוויית פיתוח מהירה במיוחד עם hot module replacement. Tailwind CSS מאפשר עיצוב מהיר ועקבי ללא צורך בכתיבת CSS מותאם.
+                </p>
+
+                <p>
+                    <strong>GPT-4o כמודל AI:</strong> הבחירה במודל המתקדם ביותר של OpenAI נבעה מהצורך בהבנה עמוקה של הקשרים מורכבים בין נתוני אקלים לאסטרטגיות תכנון. המודל מסוגל לייצר המלצות ספציפיות עם מספרים קונקרטיים, ולהתאים את התשובות לסוג הבניין והאקלים הספציפי.
+                </p>
+
+                <p>
+                    <strong>ממשקים חינמיים:</strong> OpenStreetMap ו-Open-Meteo נבחרו כי הם חינמיים לשימוש, אמינים, ואינם דורשים הרשמה מסובכת. זה מאפשר להריץ את האבטיפוס מיד ללא תלות בתשלום או אישורים.
+                </p>
+
+                <div class="highlight-box">
+                    <div class="highlight-title">נקודה חשובה לפרודקשן</div>
+                    <p>
+                        באבטיפוס הנוכחי, נתונים נשמרים ב-LocalStorage בצד הלקוח. למעבר לפרודקשן יש להוסיף מסד נתונים (PostgreSQL מומלץ), מערכת אימות משתמשים, ושכבת cache לתוצאות כדי להפחית קריאות API חוזרות.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Section 6: Development Tools -->
+            <div class="section">
+                <div class="section-number">6</div>
+                <div class="section-title">כלי פיתוח</div>
+                <div class="section-intro">
+                    הכלים והטכנולוגיות ששימשו לכתיבת הקוד
+                </div>
+
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon green">
+                                <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <div class="tech-card-title">Cursor AI</div>
+                        </div>
+                        <div class="tech-card-content">
+                            עורך קוד מבוסס VS Code עם אינטגרציית AI מובנית. מאפשר כתיבת קוד מהירה באמצעות הבנת הקשר מלאה של הפרויקט, השלמה אוטומטית חכמה, וסיוע בדיבוג ורפקטורינג בזמן אמת.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon blue">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
+                            </div>
+                            <div class="tech-card-title">VS Code</div>
+                        </div>
+                        <div class="tech-card-content">
+                            סביבת הפיתוח המשולבת הפופולרית ביותר. תומכת בהרחבות לכל שפת תכנות, דיבוג מובנה, אינטגרציה עם Git, וטרמינל משולב. משמשת כבסיס לעורך Cursor.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon purple">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <div class="tech-card-title">Git + GitHub</div>
+                        </div>
+                        <div class="tech-card-content">
+                            מערכת בקרת גרסאות לניהול קוד. מאפשרת מעקב אחר שינויים, עבודה בענפים מקבילים, ושיתוף פעולה בין מפתחים. GitHub משמש כפלטפורמה לאחסון הקוד ופריסה.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon amber">
+                                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            </div>
+                            <div class="tech-card-title">Postman / Thunder Client</div>
+                        </div>
+                        <div class="tech-card-content">
+                            כלים לבדיקת API. מאפשרים שליחת בקשות HTTP לשרת, בדיקת תשובות, ותיעוד הממשקים. שימשו לבדיקת כל ה-endpoints לפני אינטגרציה עם הממשק.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon green">
+                                <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            </div>
+                            <div class="tech-card-title">Chrome DevTools</div>
+                        </div>
+                        <div class="tech-card-content">
+                            כלי הפיתוח המובנים בדפדפן Chrome. שימשו לדיבוג JavaScript, בדיקת ביצועי רשת, ניתוח בעיות CSS, ומעקב אחר קריאות API בזמן אמת.
+                        </div>
+                    </div>
+
+                    <div class="tech-card">
+                        <div class="tech-card-header">
+                            <div class="tech-card-icon blue">
+                                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <div class="tech-card-title">Terminal / Zsh</div>
+                        </div>
+                        <div class="tech-card-content">
+                            שורת פקודה להרצת שרתים, התקנת חבילות, וניהול הפרויקט. Zsh עם Oh-My-Zsh מספק השלמה אוטומטית, היסטוריה, ותוספים לפרודוקטיביות גבוהה.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <div class="highlight-title">תהליך הפיתוח</div>
+                    <p>
+                        הפרויקט נבנה באמצעות Cursor AI כעורך הראשי, תוך שימוש ביכולות ה-AI לכתיבת קוד מהירה ודיבוג. Git שימש לניהול גרסאות, והפרויקט מוכן להעלאה ל-GitHub ופריסה בשירותי ענן.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-text">
+                    WAWA Bio-Climatic Planner | תרשים ארכיטקטורה | ינואר 2026
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
